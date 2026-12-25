@@ -1,0 +1,42 @@
+# Python virtualenv / caches
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Runtime logs & uploads/outputs (keep only README-referenced UI screenshots)
+logs/*
+!logs/*.png
+*.log
+uploads/
+output/
+
+# Local third-party binaries (LibreDWG 0.15, ~67 MB) - not needed for the web/CAM source
+tools/
+
+# Customer drawings / CAD models / derived section drawings are NOT published.
+# (Local copies are kept for regenerating NC, but git-ignored so they never enter the repo.)
+customer_models/**/*.DWG
+customer_models/**/*.dwg
+customer_models/**/*.DXF
+customer_models/**/*.dxf
+customer_models/**/*.STEP
+customer_models/**/*.STEP
+customer_models/**/*.step
+customer_models/**/*.STP
+customer_models/**/*.stp
+customer_models/**/*.STL
+customer_models/**/*.stl
+customer_models/**/*.png
+
+# Editors / OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+*.swp
+*.tmp

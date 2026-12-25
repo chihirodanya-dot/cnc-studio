@@ -1,0 +1,59 @@
+{
+  "project": "4040 型材：顶面 + 两侧铣槽/钻孔（三次装夹）",
+  "profile": {"preset": "4040"},
+  "length": 100.0,
+  "voxel": 1.5,
+  "material_id": "al_6061",
+  "machine_id": "mitsubishi_m70_manual",
+  "tool_change_mode": "split_by_tool",
+  "tools": [
+    {
+      "tool_number": 1,
+      "name": "D6 铝用3刃立铣刀",
+      "type": "end_mill",
+      "diameter": 6.0,
+      "flutes": 3,
+      "flute_length": 18.0,
+      "stickout": 30.0,
+      "rpm": 12000,
+      "feed_xy": 1500,
+      "feed_z": 300,
+      "coolant_mode": "mql_mist"
+    }
+  ],
+  "setups": [
+    {
+      "id": "S1",
+      "label": "顶面（不调转）",
+      "face": "top",
+      "description": "型材平放，顶面朝上；先做顶面精铣与孔槽。",
+      "operations": [
+        {"id": "top_face", "type": "face", "label": "顶面精铣（一侧平台）", "x": 50.0, "y": 10.0, "length": 80.0, "width": 10.0, "z_bottom": -0.6, "step_down": 0.6, "step_over": 3.0},
+        {"id": "top_hole", "type": "hole", "label": "顶面孔 D6.8 深 10", "x": 20.0, "y": 10.0, "diameter": 6.8, "z_bottom": -10.0, "step_down": 1.0, "step_over": 3.0},
+        {"id": "top_slot", "type": "slot", "label": "顶面槽 30x8 深 4", "x": 60.0, "y": 30.0, "length": 30.0, "width": 8.0, "z_bottom": -4.0, "step_down": 1.0, "step_over": 3.3}
+      ]
+    },
+    {
+      "id": "S2",
+      "label": "侧面 +Y（调转 +90°）",
+      "face": "side_pos_y",
+      "description": "将型材绕 X 轴翻转 +90°，使原 +Y 侧面朝上；重新装夹找正，X0/Y0 取新毛坯最小角，Z0 取新顶面。",
+      "operations": [
+        {"id": "side_pos_face", "type": "face", "label": "+Y 侧平台精铣", "x": 50.0, "y": 10.0, "length": 80.0, "width": 10.0, "z_bottom": -0.5, "step_down": 0.5, "step_over": 3.3},
+        {"id": "side_pos_slot", "type": "slot", "label": "+Y 侧铣槽 20x6 深 3", "x": 28.0, "y": 10.0, "length": 20.0, "width": 6.0, "z_bottom": -3.0, "step_down": 1.0, "step_over": 3.3},
+        {"id": "side_pos_hole", "type": "hole", "label": "+Y 侧孔 D6.8 深 8", "x": 72.0, "y": 10.0, "diameter": 6.8, "z_bottom": -8.0, "step_down": 1.0, "step_over": 3.0}
+      ]
+    },
+    {
+      "id": "S3",
+      "label": "侧面 -Y（调转 -90°）",
+      "face": "side_neg_y",
+      "description": "将型材绕 X 轴翻转 -90°，使原 -Y 侧面朝上；重新装夹找正并重设 G54。",
+      "operations": [
+        {"id": "side_neg_face", "type": "face", "label": "-Y 侧平台精铣", "x": 50.0, "y": 10.0, "length": 80.0, "width": 10.0, "z_bottom": -0.5, "step_down": 0.5, "step_over": 3.3},
+        {"id": "side_neg_slot", "type": "slot", "label": "-Y 侧铣槽 20x6 深 3", "x": 72.0, "y": 10.0, "length": 20.0, "width": 6.0, "z_bottom": -3.0, "step_down": 1.0, "step_over": 3.3},
+        {"id": "side_neg_hole", "type": "hole", "label": "-Y 侧孔 D6.8 深 8", "x": 28.0, "y": 10.0, "diameter": 6.8, "z_bottom": -8.0, "step_down": 1.0, "step_over": 3.0}
+      ]
+    }
+  ]
+}

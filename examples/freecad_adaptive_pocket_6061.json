@@ -1,0 +1,51 @@
+{
+  "_comment": "Face45 is the pocket floor of examples/aluminum_plate_6061.step; run the worker with {\"action\":\"probe\"} to find face ids for your own STEP.",
+  "model": {"path": "examples/aluminum_plate_6061.step"},
+  "tools": [
+    {
+      "tool_number": 1,
+      "name": "D10 铝用3刃立铣刀",
+      "type": "end_mill",
+      "diameter": 10.0,
+      "flutes": 3,
+      "flute_length": 20.0,
+      "stickout": 30.0,
+      "rpm": 9000,
+      "feed_xy": 1200,
+      "feed_z": 250
+    }
+  ],
+  "operations": [
+    {
+      "id": "fc_adaptive",
+      "type": "adaptive",
+      "label": "FreeCAD 自适应开粗",
+      "feature_name": "中央型腔开粗",
+      "tool_number": 1,
+      "base": {"faces": ["Face45"]},
+      "depth": 8.0,
+      "step_down": 2.0,
+      "step_over_percent": 10.0,
+      "stock_to_leave": 0.3,
+      "tolerance": 0.1,
+      "feed_xy": 1200,
+      "feed_z": 250,
+      "safe_z": 25.0
+    },
+    {
+      "id": "fc_pocket",
+      "type": "pocket",
+      "label": "FreeCAD 型腔清角",
+      "feature_name": "中央型腔",
+      "tool_number": 1,
+      "base": {"faces": ["Face45"]},
+      "depth": 8.0,
+      "step_down": 2.0,
+      "step_over": 4.5,
+      "stock_to_leave": 0.2,
+      "feed_xy": 1200,
+      "feed_z": 250,
+      "safe_z": 25.0
+    }
+  ]
+}

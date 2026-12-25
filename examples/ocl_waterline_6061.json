@@ -1,0 +1,23 @@
+{
+  "stl_path": "examples/curved_cover_6061.stl",
+  "strategy": "waterline",
+  "cutter": {"type": "ball", "diameter": 6.0, "length": 30.0},
+  "step_down": 0.5,
+  "sampling": 0.25,
+  "min_sampling": 0.02,
+  "safe_z": 15.0,
+  "operation": {
+    "id": "ocl_waterline",
+    "order": 50,
+    "op_type": "waterline",
+    "label": "OCL 曲面等高精加工",
+    "feature_name": "曲面顶面",
+    "tool_number": 101,
+    "tool_name": "D6 球头刀",
+    "tool_diameter": 6.0,
+    "rpm": 10000,
+    "feed_xy": 1500,
+    "feed_z": 250,
+    "coolant_mode": "mql_mist"
+  }
+}

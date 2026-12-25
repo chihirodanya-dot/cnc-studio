@@ -1,0 +1,322 @@
+{
+ "project": "下铝件（AL6063-T5）自动编程",
+ "machine_id": "mitsubishi_m80_atc",
+ "tool_change_mode": "atc",
+ "material_id": "al_6063",
+ "tools": [
+  {
+   "tool_number": 3,
+   "name": "M3（Ø3.0）3F 铝用平底立铣刀",
+   "diameter": 3.0,
+   "flutes": 3,
+   "flute_length": 20.0,
+   "stickout": 30.0,
+   "shank_diameter": 4.0,
+   "rpm": 10000,
+   "feed_xy": 550,
+   "feed_z": 120,
+   "coolant_mode": "flood"
+  }
+ ],
+ "setups": [
+  {
+   "id": "S1",
+   "title": "下铝件 S1 · 顶盖加工（+Z 朝上）",
+   "can_export": true,
+   "operations": [
+    {
+     "id": "s1_left_cap_notch_and_setback",
+     "label": "左端顶盖 U 形通槽 + 端部退让（Ø3 可进入部分）",
+     "type": "pocket_adaptive",
+     "tool": 3,
+     "tool_diameter": 3.0,
+     "rpm": 10000,
+     "feed_xy": 550,
+     "estimated_seconds": 30.58
+    },
+    {
+     "id": "s1_left_square_window",
+     "label": "顶盖左圆角方孔 4.5×4.5 R2（Ø3 加工，角部不清角）",
+     "type": "pocket_adaptive",
+     "tool": 3,
+     "tool_diameter": 3.0,
+     "rpm": 10000,
+     "feed_xy": 550,
+     "estimated_seconds": 6.89
+    },
+    {
+     "id": "s1_right_square_window",
+     "label": "顶盖右圆角方孔 4.5×4.5 R2（Ø3 加工，角部不清角）",
+     "type": "pocket_adaptive",
+     "tool": 3,
+     "tool_diameter": 3.0,
+     "rpm": 10000,
+     "feed_xy": 550,
+     "estimated_seconds": 14.36
+    }
+   ],
+   "gcode_files": [
+    {
+     "filename": "S1_M80_ATC_ALL_OPS.nc",
+     "lines": 500
+    }
+   ],
+   "total_estimated_seconds": 51.8,
+   "safety": {
+    "ext_engine_provenance": "ok",
+    "chk_tooling": "ok",
+    "chk_holder": "ok",
+    "chk_travel": "ok",
+    "chk_rapid": "ok",
+    "chk_syntax": "ok"
+   },
+   "operator_reminders": [
+    "装夹序 S1 / 2（第一序：必须先把顶面全部工序干完并检查合格，才翻面做 S2）：顶盖朝上（+Z），型材平放，无需翻转。",
+    "装夹建议：长 807mm 型材底部垫平/多点支撑，夹持两端或顶盖加工区之外；不要压住顶盖。",
+    "坐标基准：G54 X0 = 毛坯左端（模型 X=-403.496），Y0 = 型材前侧（模型 Y=-260.699），Z0 = 顶盖上表面（模型 Z=4.125）。",
+    "本序只用一把 M3（Ø3.0）3F 铝用平底立铣刀（T3/H03，S=10000，F=550/120）：仅加工 Ø3 能进入的主型腔——左端 U 形通槽+端部退让（Ø3 可达部分）、左右 2 个 4.5×4.5 R2 圆角方孔。",
+    "按用户要求只用这一把刀、不做窄边清角：两端顶盖边缘小缺口（4.41×1.85，Ø3 进不去）、右端 1mm 端部退让窄条、U 槽 1mm 窄边、方孔 R2 角部残余等均未编入，留给钳工或后续小刀/电加工处理。",
+    "每层切深 0.50 mm、总深 1.75 mm（切穿顶盖）；行切/轮廓链式连续走刀 + 分层增量下刀（每层快速只下到上一层已切面以上 0.2 mm 再进给下刀）。",
+    "顶盖薄壁，Ø3 为单刀加工；请确认夹持稳固、底刃中心切削能力与排屑/冷却，首件后检查毛刺与未加工边。",
+    "本程序为自动生成参考程序：上机前必须空运行/单段/抬刀或降低倍率验证；首件三坐标/卡尺检验。",
+    "AL6063-T5 较软易粘刀：使用铝专用 3 刃立铣刀、煤油/乳化液或油雾冷却，排屑充分，避免干切。",
+    "所有 G54 坐标为本序局部坐标：X0/Y0 取毛坯最小角，Z0 取本序最高面；调转装夹后必须重新找正。"
+   ]
+  },
+  {
+   "id": "S2",
+   "title": "下铝件 S2 · +Y 侧加工（翻转装夹）",
+   "can_export": true,
+   "operations": [
+    {
+     "id": "s2_arm_gap_01",
+     "label": "第1组中臂缺口 12mm @ X=-320（平端壁）",
+     "type": "pocket_adaptive",
+     "tool": 3,
+     "tool_diameter": 3.0,
+     "rpm": 10000,
+     "feed_xy": 550,
+     "estimated_seconds": 31.89
+    },
+    {
+     "id": "s2_arm_gap_02",
+     "label": "第2组中臂缺口 12mm @ X=-240（平端壁）",
+     "type": "pocket_adaptive",
+     "tool": 3,
+     "tool_diameter": 3.0,
+     "rpm": 10000,
+     "feed_xy": 550,
+     "estimated_seconds": 32.69
+    },
+    {
+     "id": "s2_arm_gap_03",
+     "label": "第3组中臂缺口 12mm @ X=-160（平端壁）",
+     "type": "pocket_adaptive",
+     "tool": 3,
+     "tool_diameter": 3.0,
+     "rpm": 10000,
+     "feed_xy": 550,
+     "estimated_seconds": 33.49
+    },
+    {
+     "id": "s2_arm_gap_04",
+     "label": "第4组中臂缺口 12mm @ X=-80（平端壁）",
+     "type": "pocket_adaptive",
+     "tool": 3,
+     "tool_diameter": 3.0,
+     "rpm": 10000,
+     "feed_xy": 550,
+     "estimated_seconds": 34.29
+    },
+    {
+     "id": "s2_arm_gap_05",
+     "label": "第5组中臂缺口 12mm @ X=+0（平端壁）",
+     "type": "pocket_adaptive",
+     "tool": 3,
+     "tool_diameter": 3.0,
+     "rpm": 10000,
+     "feed_xy": 550,
+     "estimated_seconds": 35.09
+    },
+    {
+     "id": "s2_arm_gap_06",
+     "label": "第6组中臂缺口 12mm @ X=+80（平端壁）",
+     "type": "pocket_adaptive",
+     "tool": 3,
+     "tool_diameter": 3.0,
+     "rpm": 10000,
+     "feed_xy": 550,
+     "estimated_seconds": 35.89
+    },
+    {
+     "id": "s2_arm_gap_07",
+     "label": "第7组中臂缺口 12mm @ X=+160（平端壁）",
+     "type": "pocket_adaptive",
+     "tool": 3,
+     "tool_diameter": 3.0,
+     "rpm": 10000,
+     "feed_xy": 550,
+     "estimated_seconds": 36.69
+    },
+    {
+     "id": "s2_arm_gap_08",
+     "label": "第8组中臂缺口 12mm @ X=+240（平端壁）",
+     "type": "pocket_adaptive",
+     "tool": 3,
+     "tool_diameter": 3.0,
+     "rpm": 10000,
+     "feed_xy": 550,
+     "estimated_seconds": 37.49
+    },
+    {
+     "id": "s2_arm_gap_09",
+     "label": "第9组中臂缺口 12mm @ X=+320（平端壁）",
+     "type": "pocket_adaptive",
+     "tool": 3,
+     "tool_diameter": 3.0,
+     "rpm": 10000,
+     "feed_xy": 550,
+     "estimated_seconds": 38.29
+    },
+    {
+     "id": "s2_arm_end_left",
+     "label": "左端中臂修短（端面至 X=-397.62）",
+     "type": "pocket_adaptive",
+     "tool": 3,
+     "tool_diameter": 3.0,
+     "rpm": 10000,
+     "feed_xy": 550,
+     "estimated_seconds": 18.48
+    },
+    {
+     "id": "s2_arm_end_right",
+     "label": "右端中臂修短（端面至 X=+397.62）",
+     "type": "pocket_adaptive",
+     "tool": 3,
+     "tool_diameter": 3.0,
+     "rpm": 10000,
+     "feed_xy": 550,
+     "estimated_seconds": 26.49
+    },
+    {
+     "id": "s2_wall_hole_01",
+     "label": "Ø8 通孔 @ X=-320（穿 Y 向壁，Z=-2.5）",
+     "type": "helical_bore",
+     "tool": 3,
+     "tool_diameter": 3.0,
+     "rpm": 10000,
+     "feed_xy": 550,
+     "estimated_seconds": 9.24
+    },
+    {
+     "id": "s2_wall_hole_02",
+     "label": "Ø8 通孔 @ X=-240（穿 Y 向壁，Z=-2.5）",
+     "type": "helical_bore",
+     "tool": 3,
+     "tool_diameter": 3.0,
+     "rpm": 10000,
+     "feed_xy": 550,
+     "estimated_seconds": 10.04
+    },
+    {
+     "id": "s2_wall_hole_03",
+     "label": "Ø8 通孔 @ X=-160（穿 Y 向壁，Z=-2.5）",
+     "type": "helical_bore",
+     "tool": 3,
+     "tool_diameter": 3.0,
+     "rpm": 10000,
+     "feed_xy": 550,
+     "estimated_seconds": 10.84
+    },
+    {
+     "id": "s2_wall_hole_04",
+     "label": "Ø8 通孔 @ X=-80（穿 Y 向壁，Z=-2.5）",
+     "type": "helical_bore",
+     "tool": 3,
+     "tool_diameter": 3.0,
+     "rpm": 10000,
+     "feed_xy": 550,
+     "estimated_seconds": 11.64
+    },
+    {
+     "id": "s2_wall_hole_05",
+     "label": "Ø8 通孔 @ X=+0（穿 Y 向壁，Z=-2.5）",
+     "type": "helical_bore",
+     "tool": 3,
+     "tool_diameter": 3.0,
+     "rpm": 10000,
+     "feed_xy": 550,
+     "estimated_seconds": 12.44
+    },
+    {
+     "id": "s2_wall_hole_06",
+     "label": "Ø8 通孔 @ X=+80（穿 Y 向壁，Z=-2.5）",
+     "type": "helical_bore",
+     "tool": 3,
+     "tool_diameter": 3.0,
+     "rpm": 10000,
+     "feed_xy": 550,
+     "estimated_seconds": 13.24
+    },
+    {
+     "id": "s2_wall_hole_07",
+     "label": "Ø8 通孔 @ X=+160（穿 Y 向壁，Z=-2.5）",
+     "type": "helical_bore",
+     "tool": 3,
+     "tool_diameter": 3.0,
+     "rpm": 10000,
+     "feed_xy": 550,
+     "estimated_seconds": 14.04
+    },
+    {
+     "id": "s2_wall_hole_08",
+     "label": "Ø8 通孔 @ X=+240（穿 Y 向壁，Z=-2.5）",
+     "type": "helical_bore",
+     "tool": 3,
+     "tool_diameter": 3.0,
+     "rpm": 10000,
+     "feed_xy": 550,
+     "estimated_seconds": 14.84
+    },
+    {
+     "id": "s2_wall_hole_09",
+     "label": "Ø8 通孔 @ X=+320（穿 Y 向壁，Z=-2.5）",
+     "type": "helical_bore",
+     "tool": 3,
+     "tool_diameter": 3.0,
+     "rpm": 10000,
+     "feed_xy": 550,
+     "estimated_seconds": 15.64
+    }
+   ],
+   "gcode_files": [
+    {
+     "filename": "S2_M80_ATC_ALL_OPS.nc",
+     "lines": 2360
+    }
+   ],
+   "total_estimated_seconds": 472.7,
+   "safety": {
+    "ext_engine_provenance": "ok",
+    "chk_tooling": "ok",
+    "chk_holder": "ok",
+    "chk_travel": "ok",
+    "chk_rapid": "ok",
+    "chk_syntax": "ok"
+   },
+   "operator_reminders": [
+    "装夹序 S2 / 2（第二序：必须等 S1 顶面全部工序干完并检查合格后，才翻面装夹、重新找正开始本序；两序不交叉）：+Y 侧朝上（绕 X 轴翻转 90°，原顶盖转到侧面）。",
+    "装夹建议：仿形软爪/阶梯夹具支撑背面，让开中臂加工区；长 807mm 中部支撑防振，夹持力适中防薄壁变形。",
+    "坐标基准（翻转后）：G54 X0 = 原毛坯左端（模型 X=-403.496），Y0 = 翻转后最外侧（模型 Z=+4.125），Z0 = 旋转后最高面（模型 Y≈-220）。",
+    "本序仍只用同一把 M3（Ø3.0）3F 铝用平底立铣刀（T3/H03，S=10000，F=550/120）：9 处中臂缺口（12mm 宽，每层切深 0.80，增量下刀）→ 两端中臂修短 → 9× Ø8 通孔（Ø3 平底刀中心扎下清芯 + 圆周插补 R=2.5，每层 0.6，清到局部 Z=-15.70 穿壁）。",
+    "翻转后局部坐标换算：X_local = X+403.496；Y_local = 4.125 - Z；Z_local = Y + 219.999（Z 向下为负）。",
+    "按用户要求只用一把 M3、不做窄边清角：两端底脚端部台阶（Y 向宽约 1.67 mm 的深窄槽、深约 10 mm，Ø3 进不去）未编入，留给钳工/后续专用小刀或电加工；C1 中臂尖角倒角、C0.3 端面倒角、F8 端部小缺口亦未编入。",
+    "Ø8 孔中心局部 Y=6.625，顶盖在局部 Y≈0~1.7（间隙约 4.9mm）；本序用 M3 刀加工深约 15.7mm，需使用长刃/足够悬伸的 Ø3 刀（建议刃长≥18mm、悬伸≥25mm，柄径按实际夹头核对），并确认刀柄/夹头不碰顶盖。",
+    "深孔/深槽排屑与冷却务必充分；本程序为参考程序，先空运行、单段/倍率试切、首件检测后再继续。",
+    "本程序为自动生成参考程序：上机前必须空运行/单段/抬刀或降低倍率验证；首件三坐标/卡尺检验。",
+    "AL6063-T5 较软易粘刀：使用铝专用 3 刃立铣刀、煤油/乳化液或油雾冷却，排屑充分，避免干切。",
+    "所有 G54 坐标为本序局部坐标：X0/Y0 取毛坯最小角，Z0 取本序最高面；调转装夹后必须重新找正。"
+   ]
+  }
+ ]
+}

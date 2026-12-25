@@ -1,0 +1,224 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --surface-chrome: #181b20;
+  --surface-canvas: #dfe5ee;
+  --surface-panel: #f7f8fa;
+  --surface-card: #ffffff;
+  --border-hairline: #d5dce6;
+  --ink-primary: #111827;
+  --ink-secondary: #475569;
+  --accent-steel: #2563eb;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: var(--surface-canvas);
+  color: var(--ink-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 3D 视口专业工业工作室渐变背景（对标 Fusion 360 Light Studio） */
+.cad-viewport-bg {
+  background: radial-gradient(circle at 50% 42%, #f4f6fa 0%, #e4e9f1 62%, #d5dde8 100%);
+}
+
+/* 精密数字等宽对齐 */
+.num-mono {
+  font-family: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 统一按钮与焦点规范 */
+.cad-btn-primary {
+  @apply inline-flex items-center justify-center gap-1.5 rounded-md bg-blue-600 px-3 py-1.5 text-xs font-medium text-white shadow-sm transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+.cad-btn-secondary {
+  @apply inline-flex items-center justify-center gap-1.5 rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+.cad-btn-danger {
+  @apply inline-flex items-center justify-center gap-1.5 rounded-md border border-red-200 bg-red-50 px-3 py-1.5 text-xs font-medium text-red-700 transition hover:bg-red-100 disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 1px;
+}
+
+/* 3D 视口底部/角落轻量毛玻璃浮层栏（对标 Shapr3D / Fusion 现代风格） */
+.cad-glass-bar {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(203, 213, 225, 0.75);
+  box-shadow: 0 8px 24px -8px rgba(15, 23, 42, 0.16);
+}
+
+/* 减少层层套框：用单边细线与留白分层 */
+.cad-section {
+  @apply border-b border-slate-200/80 py-2.5;
+}
+
+/* 精致快捷键徽标 */
+.cad-kbd {
+  @apply inline-flex items-center rounded border border-slate-300/80 bg-slate-100/90 px-1.5 py-0.5 text-[11px] font-medium leading-none text-slate-600;
+  font-family: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+}
+
+/* 原生模态框滚动穿透防护（遵循 Modern Web Guidance） */
+dialog:modal {
+  overscroll-behavior: contain;
+  margin: auto;
+  padding: 0;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.32);
+  background: #ffffff;
+  max-height: 88vh;
+  overflow: hidden;
+}
+
+dialog::backdrop {
+  background: rgba(15, 23, 42, 0.48);
+  backdrop-filter: blur(2px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* 工业级细滚动条 */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #c5cedb;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Driver.js 新手引导主题：精密工业弹窗 */
+.driver-popover.aicnc-tour-popover {
+  background-color: #ffffff;
+  color: #111827;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  box-shadow: 0 20px 40px -12px rgba(15, 23, 42, 0.28);
+  padding: 14px 16px;
+  max-width: 340px;
+}
+
+.driver-popover.aicnc-tour-popover .driver-popover-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.driver-popover.aicnc-tour-popover .driver-popover-description {
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: #475569;
+  margin-top: 6px;
+}
+
+.driver-popover.aicnc-tour-popover .driver-popover-progress-text {
+  font-size: 11px;
+  color: #64748b;
+}
+
+.driver-popover.aicnc-tour-popover button.driver-popover-next-btn {
+  background-color: #2563eb;
+  color: #ffffff;
+  text-shadow: none;
+  border: none;
+  border-radius: 5px;
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.driver-popover.aicnc-tour-popover button.driver-popover-prev-btn {
+  background-color: #f1f5f9;
+  color: #334155;
+  text-shadow: none;
+  border: 1px solid #cbd5e1;
+  border-radius: 5px;
+  padding: 5px 11px;
+  font-size: 12px;
+}
+
+@media print {
+  body, #root {
+    overflow: visible !important;
+    height: auto !important;
+  }
+}
+
+/* 进入/退出 2D 草图：干脆利落的轻柔淡入微缩放（去掉原先浮夸的 3D 翻板 + blur 模糊闪烁） */
+@keyframes sketch-plane-enter {
+  0% {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes sketch-plane-exit {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+}
+
+.sketch-plane-enter {
+  animation: sketch-plane-enter 0.18s ease-out both;
+  background: #f2f5fa;
+  overflow: hidden;
+}
+
+.sketch-plane-exit {
+  animation: sketch-plane-exit 0.14s ease-in both;
+  background: #f2f5fa;
+}
+
+/* AI 操作特效：浮层弹出 + 光标跳动 */
+@keyframes ai-fx-pop {
+  0% { opacity: 0; transform: translate(-50%, 10px) scale(0.92); }
+  12% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+  78% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -8px) scale(0.98); }
+}
+@keyframes ai-fx-cursor {
+  0% { transform: translate(-14px, 14px) rotate(-18deg); opacity: 0; }
+  20% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+  60% { transform: translate(0, 0) scale(1.15); }
+  100% { transform: translate(0, 0) scale(1); opacity: 1; }
+}
+.ai-fx-toast { animation: ai-fx-pop 2.2s ease-out forwards; }
+.ai-fx-cursor { display: inline-block; animation: ai-fx-cursor 0.6s ease-out both; }

@@ -1,0 +1,38 @@
+{
+  "model": {"path": "examples/aluminum_plate_6061.step"},
+  "tools": [
+    {
+      "tool_number": 1,
+      "name": "D10 铝用3刃立铣刀",
+      "type": "end_mill",
+      "diameter": 10.0,
+      "flutes": 3,
+      "flute_length": 20.0,
+      "stickout": 30.0,
+      "rpm": 9000,
+      "feed_xy": 1200,
+      "feed_z": 250
+    }
+  ],
+  "operations": [
+    {
+      "id": "fc_profile",
+      "type": "profile",
+      "label": "FreeCAD 外轮廓",
+      "feature_name": "外轮廓",
+      "tool_number": 1,
+      "base": {"mode": "auto_top_face"},
+      "side": "outside",
+      "fc_direction": "CCW",
+      "direction": "climb",
+      "depth": 20.0,
+      "step_down": 4.0,
+      "stock_to_leave": 0.3,
+      "feed_xy": 1200,
+      "feed_z": 250,
+      "safe_z": 25.0,
+      "use_comp": false
+    }
+  ],
+  "post": "fanuc"
+}

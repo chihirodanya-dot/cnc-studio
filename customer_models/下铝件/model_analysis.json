@@ -1,0 +1,258 @@
+{
+ "drawing": "下铝件.DWG",
+ "drawing_format": "AutoCAD DWG AC1032 (SolidWorks drawing export), converted to 下铝件.dxf with LibreDWG 0.15",
+ "title_block": {
+  "part_name": "下铝件",
+  "material": "AL6063-T5",
+  "date": "2026.11.28",
+  "company": "青岛恒青智能科技有限公司"
+ },
+ "drawing_views": {
+  "overall_length_mm": 806.99,
+  "cross_section_envelope_mm": [
+   40.7,
+   13.67
+  ],
+  "cross_section_drawing_scale": "4:1 (geometry 54.68 x 162.8 drawing units -> 13.67 x 40.70 mm)",
+  "length_view_scale": "1:1 (806.99 drawing units)",
+  "annotated_dimensions": [
+   "806.99 (length)",
+   "40.70 (section height)",
+   "13.67 (section depth)"
+  ],
+  "machined_features_visible": [
+   "9 repeat window cutouts along the length (hatched A-A windows)",
+   "end holes/slots near both ends",
+   "end notches/steps",
+   "thin-wall extrusion cross-section with hook, channels, ribs"
+  ]
+ },
+ "matched_3d_assembly": {
+  "file": "HE3537_aluminum_assembly.STEP",
+  "source": "same WeChat folder 2026-12, HE3537铝型材装配20261209.STEP",
+  "solids": 4,
+  "matched_solid": "solid with size 806.99 x 40.70 x 13.67 mm, 251 faces, volume 68.548 cm3 = finished 下铝件",
+  "other_solids": "806.99 x 25.47 x 15.50 (163 faces, matching 上铝件); 2 x 471.03 x 19.13 x 16.70 (121 faces each, matching left/right)"
+ },
+ "extracted_finished_model": {
+  "file": "lower_finished.step",
+  "size_mm": [
+   806.99,
+   40.7,
+   13.67
+  ],
+  "volume_cm3": 68.5482,
+  "faces": 251,
+  "bbox_mm": [
+   -403.496164559,
+   -260.699378985,
+   -9.545,
+   403.496164559,
+   -219.999330617,
+   4.125
+  ]
+ },
+ "reconstructed_raw_profile": {
+  "file": "lower_profile.json",
+  "method": "union of projected mesh triangles of the finished solid along the extrusion axis X (silhouette / union of all X cross-sections)",
+  "area_mm2": 86.7254,
+  "point_count": 1564,
+  "bbox_local_mm": [
+   40.7,
+   13.67
+  ],
+  "holes": 0,
+  "cross_check": "area 86.73 mm2 matches union of the drawing A-A section linework faces 86.71 mm2"
+ },
+ "estimates": {
+  "raw_stock_volume_cm3": 69.987,
+  "finished_volume_cm3": 68.5482,
+  "removed_volume_cm3": 1.439,
+  "note": "raw stock = straight extrusion of A-A profile x 806.99 mm (assumed, to be confirmed); exact B-rep difference/feature recognition still to be done"
+ },
+ "status": "confirmed blank length 806.99; exact raw stock built from exact B-rep section; boolean diff and removed-volume feature analysis completed; NC generation pending tool/machine/clamping inputs",
+ "stock_model": {
+  "file": "lower_stock.step",
+  "size_mm": [
+   806.992,
+   40.7,
+   13.67
+  ],
+  "bbox": [
+   -403.496,
+   -260.699,
+   -9.545,
+   403.496,
+   -219.999,
+   4.125
+  ],
+  "volume_cm3": 69.9878,
+  "method": "exact B-rep cross-section at X=+40 (unmachined full profile) extruded along X across 806.99 mm"
+ },
+ "finished_part_3d": {
+  "file": "lower_finished.step",
+  "size_mm": [
+   806.992,
+   40.7,
+   13.67
+  ],
+  "bbox": [
+   -403.496,
+   -260.699,
+   -9.545,
+   403.496,
+   -219.999,
+   4.125
+  ],
+  "volume_cm3": 68.5482,
+  "source": "HE3537_aluminum_assembly.STEP (same as 905BF_3537_aluminum.STEP), solid 806.99×40.70×13.67, 251 faces"
+ },
+ "removed_estimate": {
+  "file": "lower_removed.step",
+  "volume_cm3": 1.4396,
+  "volume_mm3": 1439.61,
+  "solid_count": 19,
+  "bbox": [
+   -403.496,
+   -260.699,
+   -9.545,
+   403.496,
+   -219.999,
+   4.125
+  ],
+  "balance_check_mm3": 0.002
+ },
+ "feature_recognition": [
+  {
+   "feature": "F1 工位特征 ×9（中臂缺口 12mm + 两端 C1 尖角倒角 + 垂直壁 Ø8 通孔）",
+   "qty": 9,
+   "x_centers_mm": [
+    -320.0,
+    -240.0,
+    -160.0,
+    -80.0,
+    0.0,
+    80.0,
+    160.0,
+    240.0,
+    320.0
+   ],
+   "each_volume_mm3": 113.1,
+   "detail": "Ø8 通孔轴线沿 Y，Z 中心 -2.5；Y -235.5..-234.2；中臂 Y -234.6..-228.5，Z -1.88..-1.07；缺口 X 向 12mm＋每侧1mm C1 尖角，总体素包围 14×7×8.84",
+   "removed_volume_mm3": 1017.9,
+   "primary_setup": "S2: +Y 侧朝上"
+  },
+  {
+   "feature": "F2 顶盖圆角方孔 ×2",
+   "qty": 2,
+   "positions": [
+    [
+     -386.246,
+     -248.049,
+     "Z 2.92..4.13"
+    ],
+    [
+     386.246,
+     -248.049,
+     "Z 2.92..4.13"
+    ]
+   ],
+   "size": "4.5×4.5 mm，四角 R2.0，通顶盖（厚约1.2mm）",
+   "each_volume_mm3": 20.18,
+   "primary_setup": "S1: 顶盖朝上"
+  },
+  {
+   "feature": "F3 顶盖左端 U 形通槽（仅左端）",
+   "qty": 1,
+   "region": "X -403.5..-394.5，Y -233.3..-226.27，Z 2.42..4.13",
+   "size": "宽约 7.03、深约 9.0，封闭端两角 R1，上缘 C0.5 倒角；端面切齐含 X -403.5..-402.5、Y -226.27..-220 的 1mm 退让",
+   "primary_setup": "S1: 顶盖朝上"
+  },
+  {
+   "feature": "F4 顶盖边缘小缺口 ×2",
+   "qty": 2,
+   "positions": "X ±392.2 附近（388.99..393.40），Y -221.85..-220.0，Z 2.42..4.13",
+   "size": "约 4.41×1.85 mm 全厚度缺口，R0.5 圆角/倒角",
+   "each_volume_mm3": 10.48,
+   "primary_setup": "S1: 顶盖朝上"
+  },
+  {
+   "feature": "F5 底脚端部台阶/让位 ×2",
+   "qty": 2,
+   "region": "两端端面向内约 11.6mm（至 X=±391.9），Y -234.7..-224.0，加工面 Z=-9.05",
+   "detail": "去掉底脚上表面层及上翻唇边（原上表面约 Z=-8.49、唇边至 Z=-7.38），留下约 0.45~0.5mm 厚底脚；每端位于 E1/E2 端部复合去除体内",
+   "primary_setup": "S2: +Y 侧朝上（局部需 Ø1.5 长刃刀或更优工艺）"
+  },
+  {
+   "feature": "F6 中臂端部修短 ×2",
+   "qty": 2,
+   "region": "两端端面向内约 5.88mm（至 X=±397.62），臂截面区域 Y -234.6..-228.5，Z -1.88..-1.07",
+   "detail": "臂端切平，外端尖角 C1；包含在 E1/E2 端部复合去除体中",
+   "primary_setup": "S2: +Y 侧朝上"
+  },
+  {
+   "feature": "F7 顶盖极端退让 ×2",
+   "qty": 2,
+   "region": "X 两端端面起约 1mm（到 ±402.5），Y -234.7..-220，Z 2.42..4.13",
+   "detail": "顶盖右半区端部切掉约 1mm，端面含倒角；左端与 U 形槽相连，右端单独",
+   "primary_setup": "S1: 顶盖朝上"
+  },
+  {
+   "feature": "F8 小倒角/端部去边 ×4",
+   "qty": 4,
+   "detail": "端面轮廓 C0.3 倒角边 ×2（约 1.06 mm³/个，Y -235.5..-224，Z -9.55..2.93）；左勾臂端部 1.5×1.5×1.2 缺口 ×2（约 0.58 mm³/个，Y -260.7..-259.2，Z -0.08..1.13）",
+   "primary_setup": "去毛刺/倒角（部分可在 S1/S2 一并做）"
+  },
+  {
+   "feature": "E1/E2 端部复合去除体 ×2",
+   "qty": 2,
+   "detail": "左端 216.69 mm³（含 F3 U 形槽 + F5/F6/F7 左端）；右端 140.38 mm³（含 F5/F6/F7 右端，无 U 形槽），合计 357.07 mm³；这是布尔差集给出的两个连通体，不是单一工序"
+  }
+ ],
+ "suggested_setups": [
+  {
+   "id": "S1",
+   "orientation": "顶盖朝上（模型 +Z → 机床 +Z，无需调转）",
+   "features": [
+    "F2",
+    "F3",
+    "F4",
+    "F7",
+    "F8 部分"
+   ],
+   "tools": [
+    "T1 Ø2 三刃铝用立铣刀（圆角方孔、U 槽，拐角 R1/R2 满足）",
+    "T2 Ø1 立铣刀（顶盖边缘小缺口 R0.5）",
+    "T3 倒角刀/小球头（C0.5 倒角，可选）"
+   ],
+   "notes": "顶盖上方无遮挡；每序 G54 重新对刀；薄壁顶盖注意夹持与进给。"
+  },
+  {
+   "id": "S2",
+   "orientation": "+Y 侧朝上（绕 X 轴翻转：模型 +Y → 机床 +Z；用现有 extrusion 的 side_pos_y 旋转）",
+   "features": [
+    "F1 ×9",
+    "F5 ×2",
+    "F6 ×2"
+   ],
+   "tools": [
+    "T1 Ø2 立铣刀（先开中臂缺口与臂端，清出钻头通道）",
+    "T4 Ø8 钻头/Ø6 螺旋铣（9× 侧孔；孔深约 1.3mm 穿壁）",
+    "T5 Ø1.5 长刃立铣刀（底脚端部台阶，局部深约 11~14mm，需长悬伸/低进给——需按实际刀具库确认）"
+   ],
+   "notes": "必须先开臂缺口再钻 Ø8，否则钻头/刀具会碰到中臂；Ø8 孔中心在局部 Y=6.625（按模型 Z=-2.5），孔深到局部 Z≈-15.5；顶盖在局部上方会限制刀柄，需足够悬伸（≥20mm）并校核刀柄/夹头间隙。"
+  },
+  {
+   "id": "S3",
+   "orientation": "去毛刺/倒角（按需，可手工或小倒角刀）",
+   "features": [
+    "F8 其余端面边"
+   ],
+   "tools": [
+    "倒角刀/锉刀"
+   ],
+   "notes": "C0.3/C1 小边如无特殊要求可钳工去毛刺；若要机加工需增加夹持或合并到 S1/S2。"
+  }
+ ],
+ "confirmed_by_user": "blank length 806.99 mm (straight extrusion, full cross-section, no extra clamp allowance)"
+}

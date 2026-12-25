@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CNC 集成终端 · AICNC × FreeCAD × OpenCAMLib</title>
+  <link rel="stylesheet" href="/console/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark">CNC</div>
+    <div>
+      <h1>CNC 集成终端</h1>
+      <p class="sub">AICNC Studio × FreeCAD CAM × OpenCAMLib · 三轴铝合金加工</p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <span id="connBadge" class="chip">连接中…</span>
+    <button class="btn ghost small" id="refreshEnginesBtn" type="button">⟳ 刷新引擎</button>
+    <a class="btn ghost small" href="/docs" target="_blank" rel="noopener">API Docs ↗</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="engines" id="engineStrip" aria-label="引擎状态">
+    <div class="engine-loading">正在检测引擎状态…</div>
+  </section>
+
+  <div class="layout">
+    <section class="panel config">
+      <div class="panel-head">
+        <h2><span class="prompt-mark">$</span> 作业配置</h2>
+        <span id="modeBadge" class="badge">—</span>
+      </div>
+
+      <div class="row">
+        <label class="grow">示例
+          <select id="exampleSelect"></select>
+        </label>
+        <label>运行方式
+          <select id="modeSelect">
+            <option value="freecad">外部 · FreeCAD CAM</option>
+            <option value="opencamlib">外部 · OpenCAMLib</option>
+            <option value="hybrid_freecad">混合 · AICNC + FreeCAD</option>
+            <option value="hybrid_ocl">混合 · AICNC + OpenCAMLib</option>
+            <option value="extrusion">型材 · 多面加工（调转装夹）</option>
+            <option value="autocam">实件 · 自动编程（参考 NC）</option>
+            <option value="builtin">原生 · AICNC Studio</option>
+          </select>
+        </label>
+      </div>
+      <p id="exampleDesc" class="hint example-desc"></p>
+
+      <div class="row">
+        <label class="grow">机床 / 控制器（写入 plan_request.machine_id）
+          <select id="machineSelect"></select>
+        </label>
+        <label>刀路预览
+          <label class="check"><input type="checkbox" id="showRapid" checked> 显示 G00 快移</label>
+        </label>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="spec" type="button">① 外部引擎 spec</button>
+        <button class="tab" data-tab="plan" type="button">② plan_request</button>
+      </div>
+
+      <div id="tab-spec" class="tab-pane">
+        <div class="field-head">
+          <span id="specFieldTitle">worker 作业规格（JSON）</span>
+          <span id="specFieldHint" class="hint">FreeCAD / OCL 输入：刀具、工序、模型路径</span>
+        </div>
+        <textarea id="specInput" spellcheck="false" autocomplete="off" aria-label="engine spec JSON"></textarea>
+        <div class="btn-row">
+          <button class="btn ghost small" id="uploadBtn" type="button">⇪ 上传模型</button>
+          <input type="file" id="fileInput" accept=".step,.stp,.stl,.igs,.iges,.dxf" hidden>
+          <button class="btn ghost small" id="probeBtn" type="button">◎ 探测 STEP 面</button>
+          <button class="btn ghost small" id="formatSpecBtn" type="button">美化 JSON</button>
+        </div>
+        <div id="probeBox" class="probe-box hidden"></div>
+      </div>
+
+      <div id="tab-plan" class="tab-pane hidden">
+        <div class="field-head">
+          <span>plan_request（AICNC PlanRequest）</span>
+          <span class="hint">机床 / 材料 / 后处理 + 原生 2.5D 特征</span>
+        </div>
+        <textarea id="planInput" spellcheck="false" autocomplete="off" aria-label="plan_request JSON"></textarea>
+        <div class="btn-row">
+          <button class="btn ghost small" id="formatPlanBtn" type="button">美化 JSON</button>
+          <button class="btn ghost small" id="resetBtn" type="button">↺ 重新载入示例</button>
+        </div>
+      </div>
+
+      <div class="run-row">
+        <button class="btn primary" id="runBtn" type="button">▶ 运行计划</button>
+        <span id="runStatus" class="hint"></span>
+      </div>
+    </section>
+
+    <section class="panel result">
+      <div class="panel-head">
+        <h2><span class="prompt-mark">$</span> 运行结果</h2>
+        <span id="resultMeta" class="hint"></span>
+      </div>
+
+      <div id="emptyState" class="empty">
+        <p>在左侧选择示例或粘贴 JSON，点击 <strong>运行计划</strong>。</p>
+        <p class="hint">外部 FreeCAD / OCL 引擎在隔离进程中运行；输出经 AICNC 后处理与 G 代码安检后返回。</p>
+      </div>
+
+      <div id="resultBody" class="hidden">
+        <div id="extrusionBanner" class="extrusion-banner hidden"></div>
+        <div id="setupTabs" class="setup-tabs hidden"></div>
+        <div id="summary" class="summary"></div>
+
+        <div class="subhead">工序 <span id="opsCount" class="hint"></span></div>
+        <div class="table-wrap">
+          <table class="data" id="opsTable">
+            <thead>
+              <tr><th>#</th><th>工序 ID</th><th>类型 / 说明</th><th>刀具</th><th>转速</th><th>进给</th><th>切深</th><th>估计</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <div class="subhead">刀路预览 <span class="hint">青绿→橙红表示由浅到深；灰色为 G00 快移</span></div>
+        <div class="view-tabs">
+          <button type="button" class="view-tab active" data-view="3d">三维刀路</button>
+          <button type="button" class="view-tab" data-view="2d">二维俯视</button>
+          <span class="hint view-tip">左键旋转 · 右键/Shift+左键平移 · 滚轮缩放 · 双击复位</span>
+        </div>
+        <div id="view-3d" class="view-pane">
+          <div class="gl-wrap">
+            <canvas id="glCanvas"></canvas>
+            <div id="tp3dStatus" class="gl-status">加载三维引擎…</div>
+            <div class="gl-legend">
+              <span class="lg-x">X</span><span class="lg-y">Y</span><span class="lg-z">Z</span>
+              <span class="lg-cut">切削</span><span class="lg-rapid">G00 快移</span><span class="lg-stock">毛坯参考框</span>
+            </div>
+          </div>
+          <div class="tp-controls">
+            <button class="btn primary small" id="playBtn" type="button">▶ 播放刀路</button>
+            <button class="btn ghost small" id="resetAnimBtn" type="button">↺ 回到起点</button>
+            <label class="inline-label">倍速
+              <select id="animSpeed">
+                <option value="0.5">0.5×</option>
+                <option value="1" selected>1×</option>
+                <option value="2">2×</option>
+                <option value="4">4×</option>
+              </select>
+            </label>
+            <input type="range" id="animSlider" min="0" max="1000" value="0" step="1" aria-label="刀路播放进度">
+            <span id="animPct" class="hint mono">0%</span>
+            <label class="check inline-check hidden" title="显示/隐藏体素材料去除后的剩余毛坯"><input type="checkbox" id="showStockVoxels" checked> 显示剩余毛坯</label>
+            <label class="check inline-check hidden" id="showModelMeshWrap" title="显示/隐藏真实零件网格（由成品 STEP 网格化）"><input type="checkbox" id="showModelMesh" checked> 显示零件模型</label>
+            <button class="btn ghost small" id="endViewBtn" type="button" title="沿挤出方向观察型材截面形状">端面视角</button>
+            <button class="btn ghost small" id="resetViewBtn" type="button">复位视角</button>
+          </div>
+          <div id="tp3dInfo" class="hint"></div>
+        </div>
+        <div id="view-2d" class="view-pane hidden">
+          <canvas id="tpCanvas"></canvas>
+          <div id="tpInfo" class="hint" style="margin-top:4px"></div>
+        </div>
+
+        <div class="subhead">G 代码 <span id="gcodeStats" class="hint"></span><span id="gcodeCurrentLine" class="gcode-now"></span></div>
+        <div id="gcodeTabs" class="gcode-tabs"></div>
+        <div class="gcode-actions">
+          <button class="btn ghost small" id="copyGcodeBtn" type="button">复制当前 G 代码</button>
+          <button class="btn ghost small" id="downloadGcodeBtn" type="button">下载当前 .nc</button>
+          <button class="btn ghost small" id="downloadPlanBtn" type="button">下载 plan.json</button>
+        </div>
+        <pre id="gcodeView" class="gcode-view"></pre>
+
+        <div class="subhead">安全检查 <span id="safetyStats" class="hint"></span></div>
+        <div id="safetyList" class="safety-list"></div>
+
+        <details class="raw">
+          <summary>完整响应 JSON（大数组已省略，下载 plan.json 获取全量）</summary>
+          <pre id="rawJson" class="raw-json"></pre>
+        </details>
+      </div>
+    </section>
+  </div>
+
+  <section class="panel log-panel">
+    <div class="panel-head">
+      <h2><span class="prompt-mark">$</span> 终端日志</h2>
+      <button class="btn ghost small" id="clearLogBtn" type="button">清空</button>
+    </div>
+    <pre id="log" class="log" aria-live="polite"></pre>
+  </section>
+</main>
+
+<script src="/console/vendor/three.min.js"></script>
+<script src="/console/app.js"></script>
+</body>
+</html>
